@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e13">
+<title>Emberfall: The Emberwild Saga</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+
+<section id="title" class="screen">
+  <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="title-box">
+    <h1 class="logo">Emberfall</h1>
+    <p class="subtitle">The Emberwild Saga</p>
+    <nav>
+      <button type="button" id="btnNew" class="primary">New Game</button>
+      <button type="button" id="btnContinue">Continue</button>
+      <small id="continueInfo" class="dim"></small>
+      <button type="button" id="btnLoad">Load Game</button>
+      <button type="button" id="btnHelp">How to Play</button>
+    </nav>
+    <p class="fine">An unofficial, non-commercial fan project.</p>
+  </div>
+</section>
+
+<section id="campaign" class="screen" hidden>
+  <header><h2>Choose an Adventure</h2></header>
+  <div id="campaignBody" class="screen-body"></div>
+  <footer>
+    <button type="button" id="btnCampaignBack">Back</button>
+    <button type="button" id="btnAssemble" class="primary">Assemble the Company</button>
+  </footer>
+</section>
+
+<section id="assembly" class="screen" hidden>
+  <header><h2 id="assemblyTitle">Assemble the Company</h2></header>
+  <div id="assemblyBody" class="screen-body"></div>
+  <footer>
+    <button type="button" id="btnAssemblyBack">Back</button>
+    <button type="button" id="btnBegin" class="primary" disabled>Begin</button>
+  </footer>
+</section>
+
+<main id="game" class="screen" hidden>
+  <header id="hud">
+    <button type="button" id="partyBtn" aria-expanded="false" aria-controls="party" title="The company"><span class="label">Party</span> <span id="partyPips"></span></button>
+    <div class="where"><b id="locName"></b><span id="facing"></span></div>
+    <span id="clock"></span>
+    <span id="goldHud" class="gold"></span>
+  </header>
+  <div id="viewport">
+    <div id="stage" data-view="none">
+      <canvas id="view3d" aria-label="View ahead" hidden></canvas>
+      <canvas id="overCanvas" aria-label="Wilderness" hidden></canvas>
+      <canvas id="combatCanvas" aria-label="Battlefield" hidden></canvas>
+      <div id="padLeft" class="navpad left hidden"></div>
+      <div id="padRight" class="navpad right hidden"></div>
+      <button type="button" id="padToggle" aria-label="Touch controls">&#x2725;</button>
+    </div>
+  </div>
+  <div id="console">
+    <div id="cmdbar" role="toolbar" aria-label="Commands"></div>
+    <div id="cmdhint"></div>
+    <div id="log" role="log" aria-live="polite"></div>
+  </div>
+  <canvas id="minimap" width="500" height="420" aria-label="Minimap. Opens the map."></canvas>
+</main>
+
+<aside id="party" aria-label="The company">
+  <header><h3>The Company</h3><button type="button" id="partyClose" aria-label="Close the company panel">&#x2715;</button></header>
+  <div id="partyList"></div>
+</aside>
+
+<div id="modals"></div>
+
+<noscript><p style="color:#e9e2cf;padding:2em">Emberfall needs JavaScript to run.</p></noscript>
+
+<script src="js/rules.js"></script>
+<script src="js/data.js"></script>
+<script src="js/modules.js"></script>
+<script src="js/monsters.js"></script>
+<script src="js/wilds.js"></script>
+<script src="js/treasure.js"></script>
+<script src="js/adventures.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/overland.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/map.js"></script>
+<script src="js/bestiary.js"></script>
+<script src="js/navpad.js"></script>
+<script src="js/watch.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
